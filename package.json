@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prepare": "test ! -e .git || git config --local core.hooksPath .git-hooks",
     "build": "tsc -b && vite build",
     "check:types": "tsc -b",
     "format": "prettier --write .",
