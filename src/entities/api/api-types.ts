@@ -66,7 +66,7 @@ export interface TargetRewardsDto {
   senderUserId: string;
 }
 
-export interface TargetsResponseDto {
+export interface TargetResponseDto {
   /** @example 1 */
   id: number;
   /** @example "108266036103493388680" */
@@ -93,6 +93,20 @@ export interface TargetsResponseDto {
    * @example [{"id":1,"recipientUserId":null,"targetId":1,"type":"target","title":"Билет в кино","description":"За успешное завершение цели","senderUserId":"108266036103493388680"}]
    */
   rewards: TargetRewardsDto[];
+}
+
+export interface PageInfoDto {
+  /** Есть ли следующая страница */
+  hasNextPage: boolean;
+  /** Курсор следующей страницы в Base64 */
+  cursor: string | null;
+}
+
+export interface TargetsResponseDto {
+  /** Цели текущей страницы */
+  pages: TargetResponseDto[];
+  /** Информация о пагинации */
+  pageInfo: PageInfoDto;
 }
 
 export interface CompleteTargetDto {
@@ -583,10 +597,14 @@ export class Api<
      * @request GET:/api/v1/targets/get-all-own
      * @secure
      */
-    targetsControllerGetAllOwnV1: (params: RequestParams = {}) =>
-      this.request<any, TargetsResponseDto[]>({
+    targetsControllerGetAllOwnV1: (
+      query?: { cursor?: string; limit?: number },
+      params: RequestParams = {},
+    ) =>
+      this.request<TargetsResponseDto, any>({
         path: `/api/v1/targets/get-all-own`,
         method: "GET",
+        query,
         secure: true,
         ...params,
       }),
