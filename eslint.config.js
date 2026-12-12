@@ -11,7 +11,7 @@ import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['dist', 'docs/.docusaurus', 'docs/build', 'node_modules', '*.json', '*.md']),
+  globalIgnores(['dist', 'docs/.docusaurus', 'docs/build', 'node_modules', '*.json', '*.md', 'dev-dist']),
   {
     extends: [js.configs.recommended],
     files: ['**/*.{js,mjs,cjs}'],

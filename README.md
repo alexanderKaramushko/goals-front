@@ -75,11 +75,9 @@ npm --prefix docs ci
 
 ### Настройка окружения
 
-Скопировать `.env.example` в `.env`:
-
-```bash
-cp .env.example .env
-```
+Для локальной разработки используется `.env.development`, который Vite загружает автоматически
+при запуске `npm run dev`. Запросы `/api/v1/*` проксируются в goals-service на
+`http://localhost:3000/api/v1/*`.
 
 Основные переменные:
 
@@ -89,6 +87,7 @@ cp .env.example .env
 | `VITE_APP_ID`            | Идентификатор приложения для auth-сервиса        |
 | `VITE_GOALS_SERVICE_API` | Адрес goals-service для dev-proxy `/api`         |
 | `VITE_GOALS_AUTH_API`    | Адрес auth-сервиса для входа и dev-proxy `/auth` |
+| `VITE_GOALS_PAGE_SIZE`   | Количество целей на странице (по умолчанию 5)    |
 | `VITE_VERSION`           | sha-версия приложения                            |
 
 ### Локальный запуск

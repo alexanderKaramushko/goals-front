@@ -108,6 +108,27 @@ const GoalsPage = () => {
     targets.refetch();
   }
 
+  const loadMoreControls = (
+    <>
+      {targets.loadMoreError && (
+        <Typography color="error" role="alert" sx={{ mt: 2, textAlign: 'center' }}>
+          Не удалось загрузить цели. Попробуйте еще раз.
+        </Typography>
+      )}
+      {targets.hasNextPage && (
+        <Box sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}>
+          <Button
+            disabled={targets.isFetching}
+            onClick={() => targets.loadMore()}
+            variant="outlined"
+          >
+            {targets.isFetchingNextPage ? 'Загрузка...' : 'Показать еще'}
+          </Button>
+        </Box>
+      )}
+    </>
+  );
+
   return (
     <Grid container spacing={4} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
       <Grid>
@@ -151,11 +172,13 @@ const GoalsPage = () => {
                     {activeTargets.map((target) => (
                       <Target
                         actions={renderActions(target)}
+                        key={target.id}
                         onStepComplete={refetchTargets}
                         target={target}
                       />
                     ))}
                   </Stack>
+                  {loadMoreControls}
                 </AccordionDetails>
               </Accordion>
             )}
@@ -176,11 +199,13 @@ const GoalsPage = () => {
                     {createdTargets.map((target) => (
                       <Target
                         actions={renderActions(target)}
+                        key={target.id}
                         onStepComplete={refetchTargets}
                         target={target}
                       />
                     ))}
                   </Stack>
+                  {loadMoreControls}
                 </AccordionDetails>
               </Accordion>
             )}
@@ -200,12 +225,14 @@ const GoalsPage = () => {
                   <Stack direction="column" spacing={2}>
                     {completedTargets.map((target) => (
                       <Target
+                        key={target.id}
                         onStepComplete={refetchTargets}
                         rewards={target.rewards}
                         target={target}
                       />
                     ))}
                   </Stack>
+                  {loadMoreControls}
                 </AccordionDetails>
               </Accordion>
             )}
@@ -224,9 +251,10 @@ const GoalsPage = () => {
                 <AccordionDetails sx={{ p: { laptop: 4, mobile: 2 }, pt: 0 }}>
                   <Stack direction="column" spacing={2}>
                     {cancelledTargets.map((target) => (
-                      <Target onStepComplete={refetchTargets} target={target} />
+                      <Target key={target.id} onStepComplete={refetchTargets} target={target} />
                     ))}
                   </Stack>
+                  {loadMoreControls}
                 </AccordionDetails>
               </Accordion>
             )}

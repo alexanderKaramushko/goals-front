@@ -6,14 +6,14 @@ import type {
   CreateRewardOnTargetDto,
   CreateStepDto,
   CreateTargetDto,
-  TargetsResponseDto,
+  TargetResponseDto,
   UserResponseDto,
   UserTargetsResponseDto,
 } from './api-types';
 
-export type Target = TargetsResponseDto;
+export type Target = TargetResponseDto;
 
-export type TargetId = TargetsResponseDto['id'];
+export type TargetId = TargetResponseDto['id'];
 
 export type Step = CreatedStepResponseDto;
 
@@ -42,4 +42,3 @@ export type RewardTarget = UserTargetsResponseDto;
 export type CreateRewardPayload = CreateRewardOnTargetDto & { targetId: TargetId };
 
 export type Reward = CreatedRewardOnTargetResponseDto;
-
